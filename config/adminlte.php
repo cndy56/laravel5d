@@ -311,6 +311,27 @@ return [
             'route' => 'dashboard',
             'icon' => 'fas fa-fw fa-home',
         ],
+        ['header' => 'DATA MASTER'],
+        [
+            'text' => 'Produk',
+            'route' => 'produk.index',
+            'icon' => 'fas fa-fw fa-box-open',
+            'active' => ['produk*'],
+        ],
+        [
+            'text' => 'Kategori',
+            'route' => 'kategori.index',
+            'icon' => 'fas fa-fw fa-tags',
+            'active' => ['kategori*'],
+            'can' => 'admin',
+        ],
+        [
+            'text' => 'Supplier',
+            'route' => 'supplier.index',
+            'icon' => 'fas fa-fw fa-truck',
+            'active' => ['supplier*'],
+            'can' => 'admin',
+        ],
     ],
 
     /*

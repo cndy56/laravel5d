@@ -7,3 +7,9 @@
 .info-box .icon-pink { background: #fde4ec; color: #a3525f; border-radius: 10px; }
 .omzet-card { border-left: 4px solid #b76e79; }
 .omzet-value { font-size: 2rem; font-weight: 700; color: #343a40; }
+
+.btn-primary:hover, .btn-primary:focus, .btn-primary:active { background: #a3525f !important; border-color: #a3525f !important; }
+.page-link { color: #a3525f; }
+.page-item.active .page-link { background: #b76e79; border-color: #b76e79; }
+.foto-produk { width: 56px; height: 56px; object-fit: cover; border-radius: 10px; }
+.foto-kosong { display: inline-flex; align-items: center; justify-content: center; background: #fde4ec; color: #a3525f; }
