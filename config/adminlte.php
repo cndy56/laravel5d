@@ -358,6 +358,13 @@ return [
             'icon' => 'fas fa-fw fa-exclamation-triangle',
             'can' => 'admin',
         ],
+        ['header' => 'LAPORAN', 'can' => 'admin'],
+        [
+            'text' => 'Laporan',
+            'route' => 'laporan.index',
+            'icon' => 'fas fa-fw fa-chart-bar',
+            'can' => 'admin',
+        ],
     ],
 
     /*

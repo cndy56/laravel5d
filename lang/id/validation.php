@@ -9,6 +9,7 @@ return [
     'integer' => ':attribute harus berupa angka bulat.',
     'email' => 'Format :attribute tidak benar.',
     'date' => ':attribute bukan tanggal yang benar.',
+    'after_or_equal' => ':attribute tidak boleh sebelum :date.',
     'unique' => ':attribute sudah dipakai.',
     'exists' => ':attribute yang dipilih tidak ditemukan.',
     'regex' => 'Format :attribute tidak benar.',
@@ -49,5 +50,8 @@ return [
         'discount' => 'Diskon',
         'paid' => 'Uang dibayar',
         'tanggal' => 'Tanggal',
+        'jenis' => 'Jenis laporan',
+        'dari' => 'Tanggal awal',
+        'sampai' => 'Tanggal akhir',
     ],
 ];
