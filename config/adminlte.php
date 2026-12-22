@@ -365,6 +365,14 @@ return [
             'icon' => 'fas fa-fw fa-chart-bar',
             'can' => 'admin',
         ],
+        ['header' => 'PENGATURAN', 'can' => 'admin'],
+        [
+            'text' => 'User',
+            'route' => 'user.index',
+            'icon' => 'fas fa-fw fa-users',
+            'active' => ['user*'],
+            'can' => 'admin',
+        ],
     ],
 
     /*

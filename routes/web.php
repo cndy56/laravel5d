@@ -9,6 +9,7 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\StockController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\TransactionController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/dashboard');
@@ -35,6 +36,8 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
     Route::get('/stok/peringatan', [StockController::class, 'peringatan'])->name('stok.peringatan');
     Route::resource('stok', StockController::class)->only(['index', 'create', 'store']);
+
+    Route::resource('user', UserController::class)->except('show');
 
     Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
     Route::get('/laporan/pdf', [LaporanController::class, 'pdf'])->name('laporan.pdf');
