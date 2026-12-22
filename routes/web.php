@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/dashboard');
@@ -11,11 +12,11 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
-    Route::view('/dashboard', 'dashboard')->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });
 
 // Halaman percobaan khusus Admin
 Route::middleware(['auth', 'role:admin'])->group(function () {
-    Route::view('/admin', 'dashboard')->name('admin');
+    Route::get('/admin', [DashboardController::class, 'index'])->name('admin');
 });
