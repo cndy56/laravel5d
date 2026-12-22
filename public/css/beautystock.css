@@ -3,3 +3,7 @@
 .brand-link, .content-header h1 { color: #b76e79 !important; }
 .card { border: 0; border-radius: 12px; }
 .btn-primary { background: #b76e79; border-color: #b76e79; }
+.info-box { border-radius: 12px; }
+.info-box .icon-pink { background: #fde4ec; color: #a3525f; border-radius: 10px; }
+.omzet-card { border-left: 4px solid #b76e79; }
+.omzet-value { font-size: 2rem; font-weight: 700; color: #343a40; }
