@@ -39,6 +39,7 @@
         <div class="card-footer bg-white">
             @can('admin')
                 <a href="{{ route('produk.edit', $product) }}" class="btn btn-primary"><i class="fas fa-edit mr-1"></i> Edit</a>
+                <a href="{{ route('stok.create', ['produk' => $product->id]) }}" class="btn btn-default"><i class="fas fa-boxes mr-1"></i> Ubah Stok</a>
             @endcan
             <a href="{{ route('produk.index') }}" class="btn btn-default">Kembali</a>
         </div>

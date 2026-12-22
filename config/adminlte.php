@@ -332,6 +332,20 @@ return [
             'active' => ['supplier*'],
             'can' => 'admin',
         ],
+        ['header' => 'STOK', 'can' => 'admin'],
+        [
+            'text' => 'Riwayat Stok',
+            'route' => 'stok.index',
+            'icon' => 'fas fa-fw fa-boxes',
+            'active' => ['stok', 'stok/create'],
+            'can' => 'admin',
+        ],
+        [
+            'text' => 'Peringatan Stok',
+            'route' => 'stok.peringatan',
+            'icon' => 'fas fa-fw fa-exclamation-triangle',
+            'can' => 'admin',
+        ],
     ],
 
     /*

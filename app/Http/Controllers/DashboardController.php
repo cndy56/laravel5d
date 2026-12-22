@@ -10,9 +10,6 @@ use Illuminate\Support\Facades\Auth;
 
 class DashboardController extends Controller
 {
-    // Produk dianggap mendekati expired kalau sisa waktunya 30 hari atau kurang
-    private const BATAS_EXPIRED = 30;
-
     public function index()
     {
         return Auth::user()->role === 'admin' ? $this->admin() : $this->kasir();
@@ -26,12 +23,8 @@ class DashboardController extends Controller
             'totalSupplier' => Supplier::count(),
             'totalTransaksi' => Transaction::count(),
             'totalOmzet' => Transaction::sum('total'),
-            'stokMenipis' => Product::whereColumn('stock', '<=', 'minimum_stock')
-                ->orderBy('stock')
-                ->get(),
-            'hampirExpired' => Product::whereDate('expired_at', '<=', today()->addDays(self::BATAS_EXPIRED))
-                ->orderBy('expired_at')
-                ->get(),
+            'stokMenipis' => Product::stokMenipis()->get(),
+            'hampirExpired' => Product::hampirExpired()->get(),
             'grafik' => $this->penjualanTujuhHari(),
         ]);
     }

@@ -3,6 +3,8 @@
 // Pesan validasi berbahasa Indonesia untuk aturan yang dipakai di aplikasi ini
 return [
     'required' => ':attribute wajib diisi.',
+    'required_if' => ':attribute wajib diisi untuk :value.',
+    'in' => ':attribute yang dipilih tidak benar.',
     'string' => ':attribute harus berupa teks.',
     'integer' => ':attribute harus berupa angka bulat.',
     'email' => 'Format :attribute tidak benar.',
@@ -40,5 +42,9 @@ return [
         'minimum_stock' => 'Stok minimum',
         'expired_at' => 'Tanggal expired',
         'photo' => 'Foto',
+        'product_id' => 'Produk',
+        'type' => 'Jenis',
+        'quantity' => 'Jumlah',
+        'note' => 'Catatan',
     ],
 ];
