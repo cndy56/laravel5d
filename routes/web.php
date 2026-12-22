@@ -3,9 +3,11 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\KasirController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\StockController;
 use App\Http\Controllers\SupplierController;
+use App\Http\Controllers\TransactionController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/dashboard');
@@ -39,4 +41,14 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 Route::middleware('auth')->group(function () {
     Route::resource('produk', ProductController::class)
         ->only(['index', 'show'])->parameters(['produk' => 'product']);
+
+    // Kasir dan keranjang
+    Route::get('/kasir', [KasirController::class, 'index'])->name('kasir.index');
+    Route::post('/kasir/checkout', [KasirController::class, 'checkout'])->name('kasir.checkout');
+    Route::post('/kasir/keranjang/{product}', [KasirController::class, 'tambah'])->name('kasir.tambah');
+    Route::patch('/kasir/keranjang/{product}', [KasirController::class, 'ubah'])->name('kasir.ubah');
+    Route::delete('/kasir/keranjang/{id}', [KasirController::class, 'hapus'])->whereNumber('id')->name('kasir.hapus');
+
+    Route::resource('transaksi', TransactionController::class)
+        ->only(['index', 'show'])->parameters(['transaksi' => 'transaction']);
 });

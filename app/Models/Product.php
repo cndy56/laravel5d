@@ -58,6 +58,13 @@ class Product extends Model
         $query->whereDate('expired_at', '<=', today()->addDays(self::BATAS_EXPIRED))->orderBy('expired_at');
     }
 
+    // Stok masih ada dan belum expired
+    public function scopeBisaDijual(Builder $query): void
+    {
+        $query->where('stock', '>', 0)
+            ->where(fn ($q) => $q->whereNull('expired_at')->orWhereDate('expired_at', '>=', today()));
+    }
+
     /**
      * Satu-satunya cara mengubah stok, supaya setiap perubahan selalu tercatat.
      *

@@ -38,7 +38,7 @@ class DashboardController extends Controller
             'penjualanHariIni' => (clone $transaksiSaya)->whereDate('created_at', today())->sum('total'),
             'produkTersedia' => Product::where('stock', '>', 0)->count(),
             'transaksiTerbaru' => (clone $transaksiSaya)->withSum('details', 'quantity')
-                ->latest()
+                ->latest('id')
                 ->take(5)
                 ->get(),
         ]);

@@ -311,6 +311,18 @@ return [
             'route' => 'dashboard',
             'icon' => 'fas fa-fw fa-home',
         ],
+        ['header' => 'TRANSAKSI'],
+        [
+            'text' => 'Kasir',
+            'route' => 'kasir.index',
+            'icon' => 'fas fa-fw fa-cash-register',
+        ],
+        [
+            'text' => 'Riwayat Transaksi',
+            'route' => 'transaksi.index',
+            'icon' => 'fas fa-fw fa-receipt',
+            'active' => ['transaksi*'],
+        ],
         ['header' => 'DATA MASTER'],
         [
             'text' => 'Produk',

@@ -5,7 +5,10 @@
 @stop
 
 @section('content')
-    <p>Halo, {{ auth()->user()->name }}! Ini ringkasan penjualanmu.</p>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <span>Halo, {{ auth()->user()->name }}! Ini ringkasan penjualanmu.</span>
+        <a href="{{ route('kasir.index') }}" class="btn btn-primary"><i class="fas fa-cash-register mr-1"></i> Transaksi Baru</a>
+    </div>
 
     <div class="row">
         @foreach ([
@@ -37,7 +40,7 @@
                 <tbody>
                     @forelse ($transaksiTerbaru as $transaksi)
                         <tr>
-                            <td>{{ $transaksi->code }}</td>
+                            <td><a href="{{ route('transaksi.show', $transaksi) }}" class="link-produk">{{ $transaksi->code }}</a></td>
                             <td>{{ $transaksi->created_at->format('d/m/Y') }}</td>
                             <td class="text-right">{{ $transaksi->details_sum_quantity }}</td>
                             <td class="text-right">Rp {{ number_format($transaksi->total, 0, ',', '.') }}</td>

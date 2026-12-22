@@ -46,5 +46,8 @@ return [
         'type' => 'Jenis',
         'quantity' => 'Jumlah',
         'note' => 'Catatan',
+        'discount' => 'Diskon',
+        'paid' => 'Uang dibayar',
+        'tanggal' => 'Tanggal',
     ],
 ];

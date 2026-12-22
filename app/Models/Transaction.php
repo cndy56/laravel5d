@@ -19,4 +19,14 @@ class Transaction extends Model
     {
         return $this->hasMany(TransactionDetail::class);
     }
+
+    // Kode unik per hari, contoh: TRX-20261223-0001. Dipanggil di dalam DB::transaction.
+    public static function kodeBaru(): string
+    {
+        $awalan = 'TRX-'.today()->format('Ymd').'-';
+        $terakhir = self::where('code', 'like', "$awalan%")->lockForUpdate()->max('code');
+        $nomor = $terakhir ? (int) substr($terakhir, strlen($awalan)) + 1 : 1;
+
+        return $awalan.str_pad($nomor, 4, '0', STR_PAD_LEFT);
+    }
 }
